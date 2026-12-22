@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GATE DA Revision Hub</title>
+    <meta
+      name="description"
+      content="A student-first dark theme portal for data structures revision, tracking, and practice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dark-mode">
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <p class="brand">GATE DA REVISION HUB</p>
+      <nav aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#study-path">Study Path</a>
+        <a href="#library">Library</a>
+        <a href="#bookmarks">Quick Revision</a>
+        <a href="#contact">Repository</a>
+      </nav>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Switch to light mode"
+        title="Light mode"
+      >
+        ☀️
+      </button>
+    </header>
+
+    <main>
+      <section class="hero reveal">
+        <p class="eyebrow">GATE DA · Programming and Data Structures</p>
+        <h1>Python, data structures and algorithms.</h1>
+        <p class="lead">
+          Review concepts, trace algorithms, compare complexities and test yourself with GATE-style questions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#library">Start Studying</a>
+          <a class="btn btn-secondary" href="#study-path">Follow Study Path</a>
+        </div>
+        <div class="hero-chips">
+          <span class="hero-chip">Exam-ready flow</span>
+          <span class="hero-chip">Topic-wise learning</span>
+          <span class="hero-chip">Fast quick revision</span>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard reveal">
+        <div class="section-head">
+          <h2>Progress Snapshot</h2>
+          <p>Track your revision consistency and keep momentum every day.</p>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <p class="dashboard-label">Total Notes</p>
+            <p class="dashboard-value" id="total-notes">0</p>
+          </div>
+          <div class="dashboard-card">
+            <p class="dashboard-label">Categories</p>
+            <p class="dashboard-value" id="total-categories">0</p>
+          </div>
+          <div class="dashboard-card">
+            <p class="dashboard-label">Progress</p>
+            <p class="dashboard-value" id="progress-percentage">0%</p>
+          </div>
+          <div class="dashboard-card">
+            <p class="dashboard-label">Last Revised</p>
+            <p class="dashboard-value" id="last-revised">Never</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="grid reveal">
+        <article class="card">
+          <h2>What you can do here</h2>
+          <p>
+            Follow the supplied GATE DA syllabus: Python, basic data structures, searching, sorting, divide and conquer, graph theory, traversals and shortest paths.
+          </p>
+        </article>
+        <article class="card accent">
+          <h2>Student-focused features</h2>
+          <ul>
+            <li>Filter by category and search by keywords</li>
+            <li>Bookmark and mark exam-important notes</li>
+            <li>Track what you revised and what needs practice</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="study-path" class="projects reveal">
+        <h2>Suggested Study Path</h2>
+        <div class="project-list">
+<article class="project"><h3>1. Python</h3><p>Python language, sequences, references, functions and loops.</p></article>
+<article class="project"><h3>2. Complexity</h3><p>Asymptotic bounds, exact execution counts, recurrences.</p></article>
+<article class="project"><h3>3. Stacks / Queues / Linked Lists</h3><p>Linear structures, operations and implementations.</p></article>
+<article class="project"><h3>4. Trees / Hash Tables</h3><p>Binary tree properties, traversals, search trees, collisions.</p></article>
+<article class="project"><h3>5. Searching / Sorting</h3><p>Linear and binary search; selection, bubble, insertion.</p></article>
+<article class="project"><h3>6. Divide and Conquer</h3><p>Merge sort and quicksort.</p></article>
+<article class="project"><h3>7. Graph Theory / Graph Algorithms</h3><p>Graph properties, BFS, DFS and shortest paths.</p></article>
+</div></section>
+
+      <section id="bookmarks" class="library reveal" style="display: none">
+        <div class="section-head">
+          <h2>Quick Revision (Bookmarked)</h2>
+          <p>
+            Keep your most important notes here and revise them daily.
+          </p>
+        </div>
+        <div id="bookmarks-list" class="notes-list"></div>
+      </section>
+
+      <section id="library" class="library reveal">
+        <div class="section-head">
+          <h2>Notebook Library</h2>
+          <p>
+            Open any note for theory, complexity tables, a dry run, working Python example, exam traps and a practice question.
+          </p>
+        </div>
+
+        <div class="library-controls">
+          <label class="search-box" for="note-search">
+            <span>Search notes</span>
+            <input
+              id="note-search"
+              type="search"
+              placeholder="Search by topic, concept, keyword, or file name"
+            />
+          </label>
+          <div class="category-filters">
+            <span class="filter-label">Filter by category:</span>
+            <div class="filter-buttons" id="filter-buttons"></div>
+          </div>
+        </div>
+
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+
+      <section id="contact" class="contact reveal"><h2>Repository</h2><p>Read the Markdown notes directly on GitHub or browse the archived original snippets.</p><div class="contact-links"><a href="https://github.com/Amithgowda0903/DataStructures_Deployed/tree/main/site/revision">Revision notes</a><a href="https://github.com/Amithgowda0903/DataStructures_Deployed/blob/main/site/archive/original-notes.js">Legacy notes archive</a></div></section>
+    </main>
+
+    <footer>
+      <p>Built for students using HTML, CSS, and JavaScript.</p>
+    </footer>
+
+    <div id="note-modal" class="modal" role="dialog" aria-modal="true" aria-label="Revision note">
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="notes.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
