@@ -740,3 +740,21 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Detailed study notes */
+.read-note-btn { display:block; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--muted); border-radius:8px; padding:.65rem .8rem; cursor:pointer; margin:.55rem 0; text-align:left; }
+.read-note-btn:hover { border-color:var(--accent); color:var(--accent); }
+.revision-section ul { padding-left:1.25rem; line-height:1.65; color:var(--ink); }
+.revision-section li { margin:.5rem 0; overflow-wrap:anywhere; }
+.revision-section p,.exam-trap p { line-height:1.65; color:var(--ink); overflow-wrap:anywhere; }
+.revision-table-wrap { overflow-x:auto; }
+.revision-table { width:100%; border-collapse:collapse; font-size:.92rem; text-align:left; }
+.revision-table th,.revision-table td { border:1px solid var(--muted); padding:.55rem; vertical-align:top; overflow-wrap:anywhere; }
+.revision-table th { background:var(--card-2); color:var(--ink); }
+.exam-trap { border-left:3px solid var(--accent); padding-left:.8rem; }
+.answer-panel { padding:.7rem; background:var(--card-2); border-radius:8px; margin-top:.65rem; }
+.answer-panel summary { cursor:pointer; font-weight:600; }
+.empty-notes { color:var(--muted); padding:1rem 0; }
+.modal-content { overscroll-behavior:contain; }
+.modal-section pre { max-width:100%; overflow:auto; }
+@media(max-width:680px) { .revision-table { font-size:.8rem; } .revision-table th,.revision-table td { padding:.4rem; } .modal-content { max-width:96vw; padding:1rem; } }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Data Structures Hub</title>
+    <title>GATE DA Revision Hub</title>
     <meta
       name="description"
       content="A student-first dark theme portal for data structures revision, tracking, and practice."
@@ -20,14 +20,13 @@
     <div class="noise"></div>
 
     <header class="topbar">
-      <p class="brand">DATA STRUCTURES HUB</p>
+      <p class="brand">GATE DA REVISION HUB</p>
       <nav aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#study-path">Study Path</a>
         <a href="#library">Library</a>
-        <a href="book.html">Study Book</a>
         <a href="#bookmarks">Quick Revision</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Repository</a>
       </nav>
       <button
         id="theme-toggle"
@@ -41,11 +40,10 @@
 
     <main>
       <section class="hero reveal">
-        <p class="eyebrow">Student Revision Portal</p>
-        <h1>Master data structures with a focused dark study dashboard.</h1>
+        <p class="eyebrow">GATE DA · Programming and Data Structures</p>
+        <h1>Python, data structures and algorithms.</h1>
         <p class="lead">
-          Revise quickly, bookmark important notes, track progress, and jump to
-          source code without leaving this page.
+          Review concepts, trace algorithms, compare complexities and test yourself with GATE-style questions.
         </p>
         <div class="hero-actions">
           <a class="btn" href="#library">Start Studying</a>
@@ -87,15 +85,14 @@
         <article class="card">
           <h2>What you can do here</h2>
           <p>
-            Use this as your all-in-one data structures study desk for arrays,
-            searching, sorting, sparse matrices, and OOP examples.
+            Follow the supplied GATE DA syllabus: Python, basic data structures, searching, sorting, divide and conquer, graph theory, traversals and shortest paths.
           </p>
         </article>
         <article class="card accent">
           <h2>Student-focused features</h2>
           <ul>
             <li>Filter by category and search by keywords</li>
-            <li>Bookmark and mark interview-important notes</li>
+            <li>Bookmark and mark exam-important notes</li>
             <li>Track what you revised and what needs practice</li>
           </ul>
         </article>
@@ -104,32 +101,14 @@
       <section id="study-path" class="projects reveal">
         <h2>Suggested Study Path</h2>
         <div class="project-list">
-          <article class="project">
-            <h3>1. Fundamentals</h3>
-            <p>Start with arrays, insertion logic, and basic class structure.</p>
-          </article>
-          <article class="project">
-            <h3>2. Search Patterns</h3>
-            <p>Revise linear and binary search for coding rounds.</p>
-          </article>
-          <article class="project">
-            <h3>3. Sorting Logic</h3>
-            <p>Compare bubble, insertion, and merge sort approaches.</p>
-          </article>
-          <article class="project">
-            <h3>4. OOP Concepts</h3>
-            <p>Practice access specifiers, self, and polymorphism examples.</p>
-          </article>
-          <article class="project">
-            <h3>5. Sparse Matrices</h3>
-            <p>Understand 2D arrays and CSR matrix representations.</p>
-          </article>
-          <article class="project">
-            <h3>6. Revision Sprint</h3>
-            <p>Use bookmarks and quick marks before tests or interviews.</p>
-          </article>
-        </div>
-      </section>
+<article class="project"><h3>1. Python</h3><p>Python language, sequences, references, functions and loops.</p></article>
+<article class="project"><h3>2. Complexity</h3><p>Asymptotic bounds, exact execution counts, recurrences.</p></article>
+<article class="project"><h3>3. Stacks / Queues / Linked Lists</h3><p>Linear structures, operations and implementations.</p></article>
+<article class="project"><h3>4. Trees / Hash Tables</h3><p>Binary tree properties, traversals, search trees, collisions.</p></article>
+<article class="project"><h3>5. Searching / Sorting</h3><p>Linear and binary search; selection, bubble, insertion.</p></article>
+<article class="project"><h3>6. Divide and Conquer</h3><p>Merge sort and quicksort.</p></article>
+<article class="project"><h3>7. Graph Theory / Graph Algorithms</h3><p>Graph properties, BFS, DFS and shortest paths.</p></article>
+</div></section>
 
       <section id="bookmarks" class="library reveal" style="display: none">
         <div class="section-head">
@@ -145,8 +124,7 @@
         <div class="section-head">
           <h2>Notebook Library</h2>
           <p>
-            Open any topic card, scan the summary, inspect code, and mark your
-            revision status as you learn.
+            Open any note for theory, complexity tables, a dry run, working Python example, exam traps and a practice question.
           </p>
         </div>
 
@@ -168,25 +146,14 @@
         <div id="notes-list" class="notes-list"></div>
       </section>
 
-      <section id="contact" class="contact reveal">
-        <h2>Contact</h2>
-        <p>
-          Replace these links with your real profile details and make this page
-          portfolio-ready.
-        </p>
-        <div class="contact-links">
-          <a href="#" aria-label="GitHub profile">GitHub</a>
-          <a href="#" aria-label="LinkedIn profile">LinkedIn</a>
-          <a href="#" aria-label="Email contact">Email</a>
-        </div>
-      </section>
+      <section id="contact" class="contact reveal"><h2>Repository</h2><p>Read the Markdown notes directly on GitHub or browse the archived original snippets.</p><div class="contact-links"><a href="https://github.com/Amithgowda0903/DataStructures_Deployed/tree/main/site/revision">Revision notes</a><a href="https://github.com/Amithgowda0903/DataStructures_Deployed/blob/main/site/archive/original-notes.js">Legacy notes archive</a></div></section>
     </main>
 
     <footer>
       <p>Built for students using HTML, CSS, and JavaScript.</p>
     </footer>
 
-    <div id="note-modal" class="modal">
+    <div id="note-modal" class="modal" role="dialog" aria-modal="true" aria-label="Revision note">
       <div class="modal-content">
         <button class="modal-close" aria-label="Close modal">&times;</button>
         <div id="modal-body"></div>

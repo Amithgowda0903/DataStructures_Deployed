@@ -118,7 +118,8 @@ const applyFilters = () => {
       note.category.toLowerCase().includes(query) ||
       note.summary.toLowerCase().includes(query) ||
       note.path.toLowerCase().includes(query) ||
-      searchInCode(note.code, query);
+      searchInCode(note.code, query) ||
+      JSON.stringify([note.concepts, note.complexity, note.trace, note.traps, note.question]).toLowerCase().includes(query);
     
     return matchesCategory && matchesSearch;
   });
@@ -145,7 +146,7 @@ const renderNotes = (notes, container) => {
 
       const statusBadges = [
         metadata.important ? '<span class="badge important">Important</span>' : '',
-        metadata.interview ? '<span class="badge interview">Interview Q</span>' : '',
+        metadata.interview ? '<span class="badge interview">GATE Practice</span>' : '',
         metadata.needsRevision ? '<span class="badge revision">Needs Revision</span>' : '',
         progress.revised ? '<span class="badge revised">✓ Revised</span>' : ''
       ].filter(Boolean).join('');
@@ -171,7 +172,7 @@ const renderNotes = (notes, container) => {
             <a class="note-source" href="${escapeHtml(note.githubUrl)}" target="_blank" rel="noreferrer">GitHub</a>
           </div>
           <p class="note-summary">${escapeHtml(note.summary)}</p>
-          <p class="note-path">${escapeHtml(note.path)}</p>
+          <button class="read-note-btn expand-btn-text" type="button">Read full revision note</button>
           <details class="code-panel">
             <summary>Show code</summary>
             <pre><code>${escapeHtml(note.code)}</code><button class="copy-code-btn">Copy Code</button></pre>
@@ -181,7 +182,7 @@ const renderNotes = (notes, container) => {
     })
     .join("");
 
-  container.innerHTML = noteHtml;
+  container.innerHTML = noteHtml || '<p class="empty-notes">No matching notes. Try a different keyword or category.</p>';
 
   // Attach event listeners
   container.querySelectorAll(".note-card").forEach((card) => {
@@ -197,6 +198,7 @@ const renderNotes = (notes, container) => {
         e.stopPropagation();
         const isBookmarked = storage.toggle("bookmarkedNotes", title);
         bookmarkBtn.classList.toggle("bookmarked", isBookmarked);
+        applyFilters();
         updateBookmarksSection();
       });
     }
@@ -208,6 +210,8 @@ const renderNotes = (notes, container) => {
         openNoteModal(notes[parseInt(card.dataset.index)]);
       });
     }
+
+    card.querySelector(".expand-btn-text")?.addEventListener("click", () => openNoteModal(notes[Number(card.dataset.index)]));
 
     // Menu
     if (menuBtn) {
@@ -240,7 +244,7 @@ const updateBookmarksSection = () => {
   const bookmarkedNotes = notes.filter(n => bookmarkedIds.includes(n.title));
 
   if (bookmarksSection) {
-    bookmarksSection.style.display = bookmarkedNotes.length > 0 ? "block" : "none";
+    bookmarksSection.style.display = "block";
     if (bookmarksList) {
       if (bookmarkedNotes.length > 0) {
         renderNotes(bookmarkedNotes, bookmarksList);
@@ -263,6 +267,7 @@ const openNoteModal = (note) => {
   const progress = storage.get("noteProgress", {})[note.title] || {};
   const metadata = storage.get("importantNotes", {})[note.title] || {};
 
+  const rows = note.complexity.map(r => `<tr>${r.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
   const modalHtml = `
     <div class="modal-note">
       <div class="modal-header">
@@ -278,11 +283,22 @@ const openNoteModal = (note) => {
         <p>${escapeHtml(note.summary)}</p>
       </div>
 
+      <div class="modal-section revision-section">
+        <h3>Concepts &amp; properties</h3>
+        <ul>${note.concepts.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      </div>
+      <div class="modal-section revision-section">
+        <h3>Complexity &amp; key facts</h3>
+        <div class="revision-table-wrap"><table class="revision-table"><thead><tr><th>Operation / case</th><th>Bound / property</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </div>
+      <div class="modal-section revision-section"><h3>Dry run</h3><p>${escapeHtml(note.trace)}</p></div>
+      <div class="modal-section exam-trap"><h3>GATE traps</h3><p>${escapeHtml(note.traps)}</p></div>
       <div class="modal-section">
-        <h3>Code</h3>
+        <h3>Python example</h3>
         <pre style="background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto;"><code>${escapeHtml(note.code)}</code></pre>
       </div>
 
+      <div class="modal-section revision-section"><h3>Practice question</h3><p>${escapeHtml(note.question)}</p><details class="answer-panel"><summary>Reveal answer</summary><p>${escapeHtml(note.answer)}</p></details></div>
       <div class="modal-section">
         <h3>Progress</h3>
         <div class="progress-checkbox">
@@ -299,7 +315,7 @@ const openNoteModal = (note) => {
         </div>
         <div class="progress-checkbox">
           <input type="checkbox" id="interview-mark" ${metadata.interview ? 'checked' : ''} />
-          <label for="interview-mark">Interview Question</label>
+          <label for="interview-mark">GATE Practice Question</label>
         </div>
         <div class="progress-checkbox">
           <input type="checkbox" id="revision-mark" ${metadata.needsRevision ? 'checked' : ''} />
@@ -311,6 +327,8 @@ const openNoteModal = (note) => {
 
   modalBody.innerHTML = modalHtml;
   modal.classList.add("active");
+  modal.querySelector(".modal-content").scrollTop = 0;
+  modalClose?.focus();
 
   // Attach modal event listeners
   document.getElementById("revised-today")?.addEventListener("change", (e) => {
@@ -324,6 +342,7 @@ const openNoteModal = (note) => {
     storage.set("noteProgress", progress);
     updateDashboard();
     applyFilters();
+    updateBookmarksSection();
   });
 
   document.getElementById("important-mark")?.addEventListener("change", (e) => {
@@ -332,6 +351,7 @@ const openNoteModal = (note) => {
     metadata[note.title].important = e.target.checked;
     storage.set("importantNotes", metadata);
     applyFilters();
+    updateBookmarksSection();
   });
 
   document.getElementById("interview-mark")?.addEventListener("change", (e) => {
@@ -340,6 +360,7 @@ const openNoteModal = (note) => {
     metadata[note.title].interview = e.target.checked;
     storage.set("importantNotes", metadata);
     applyFilters();
+    updateBookmarksSection();
   });
 
   document.getElementById("revision-mark")?.addEventListener("change", (e) => {
@@ -348,6 +369,7 @@ const openNoteModal = (note) => {
     metadata[note.title].needsRevision = e.target.checked;
     storage.set("importantNotes", metadata);
     applyFilters();
+    updateBookmarksSection();
   });
 };
 
@@ -394,7 +416,7 @@ const showMarkMenu = (card, title) => {
 
   const options = [
     { id: "important", label: "🔴 Important", key: "important" },
-    { id: "interview", label: "💼 Interview", key: "interview" },
+    { id: "interview", label: "📝 GATE Practice", key: "interview" },
     { id: "revision", label: "📝 Revision", key: "needsRevision" }
   ];
 
@@ -454,7 +476,7 @@ const updateDashboard = () => {
 
   const totalNotes = notes.length;
   const totalCategories = categories.size;
-  const revisedCount = Object.keys(progress).length;
+  const revisedCount = notes.filter(n => progress[n.title]?.revised).length;
   const progressPercentage = totalNotes
     ? Math.round((revisedCount / totalNotes) * 100)
     : 0;
@@ -488,7 +510,7 @@ const updateDashboard = () => {
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     const targetId = link.getAttribute("href");
-    const target = targetId ? document.querySelector(targetId) : null;
+    const target = targetId && targetId.length > 1 ? document.querySelector(targetId) : null;
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: "smooth", block: "start" });
