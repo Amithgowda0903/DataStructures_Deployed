@@ -32,13 +32,13 @@ for i in range(0,size,1):
     code: `import array
 primes=array.array('i', [2, 3, 5, 7, 11, 13, 17, 19])
 
-for i in range(0,len(primes)-1):
+for i in range(0,len(primes)):
     print(primes[i])
 print("end")
 
 x=int(input('enter a number'))
 flag=0
-for i in range(0,len(primes)-1):
+for i in range(0,len(primes)):
                if x==primes[i]:
                    flag=1
                    break
@@ -95,7 +95,7 @@ def binary_search(arr, x):
         swapped = False  
 
         # Inner loop to compare adjacent elements
-        for i in range(n-i):
+        for i in range(n):
             if arr[i] > arr[i + 1]:
               
                 # Swap elements if they are in the wrong order
